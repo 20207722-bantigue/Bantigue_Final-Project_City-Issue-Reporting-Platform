@@ -40,48 +40,50 @@ export default function Login() {
   return (
     <div className="d-flex align-items-center justify-content-center min-vh-100">
       <div className="card" style={{ width: "380px" }}>
-        <h2 className="text-center mb-4">Welcome Back</h2>
+        <div className="card-body">
+          <h2 className="text-center mb-4">Welcome Back</h2>
 
-        {/* ERROR */}
-        {error && <div className="error-message">{error}</div>}
+          {/* ERROR */}
+          {error && <div className="alert alert-danger">{error}</div>}
 
-        <form onSubmit={handleLogin}>
-          {/* USERNAME */}
-          <div className="form-group">
-            <label className="form-label">Username</label>
-            <input
-              className="form-control"
-              placeholder="Enter username"
-              value={username}
-              onChange={e => setUsername(e.target.value)}
-              required
-            />
+          <form onSubmit={handleLogin}>
+            {/* USERNAME */}
+            <div className="mb-3">
+              <label className="form-label">Username</label>
+              <input
+                className="form-control"
+                placeholder="Enter username"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+                required
+              />
+            </div>
+
+            {/* PASSWORD */}
+            <div className="mb-3">
+              <label className="form-label">Password</label>
+              <input
+                className="form-control"
+                type="password"
+                placeholder="Enter password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+              />
+            </div>
+
+            {/* BUTTON */}
+            <button className="btn btn-primary w-100" type="submit">
+              Login
+            </button>
+          </form>
+
+          {/* DEMO INFO */}
+          <div className="mt-4 text-center small text-muted">
+            <p className="mb-1 fw-bold">Demo Accounts</p>
+            <p className="mb-0">Admin: admin / 1234</p>
+            <p>User: user / 1234</p>
           </div>
-
-          {/* PASSWORD */}
-          <div className="form-group">
-            <label className="form-label">Password</label>
-            <input
-              className="form-control"
-              type="password"
-              placeholder="Enter password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-            />
-          </div>
-
-          {/* BUTTON */}
-          <button className="btn btn-primary w-100 mt-2" type="submit">
-            Login
-          </button>
-        </form>
-
-        {/* DEMO INFO */}
-        <div className="mt-4 text-center small text-muted">
-          <p className="mb-1 fw-bold">Demo Accounts</p>
-          <p className="mb-0">Admin: admin / 1234</p>
-          <p>User: user / 1234</p>
         </div>
       </div>
     </div>

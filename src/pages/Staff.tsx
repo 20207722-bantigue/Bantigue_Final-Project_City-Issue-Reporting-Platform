@@ -54,24 +54,25 @@ export default function StaffPage() {
   };
 
   return (
-  <div className="page">
+  <div className="container py-4">
     <h1>Staff Management</h1>
 
     {error && <div className="error-message">{error}</div>}
 
     {/* ADD STAFF */}
-    <div className="card">
-      <h3>Add Staff</h3>
+    <div className="card mb-4">
+      <div className="card-body">
+        <h3 className="card-title">Add Staff</h3>
 
-      <div className="form-group">
-        <input className="form-control"
-          placeholder="Name"
-          value={name}
-          onChange={e => setName(e.target.value)}
-        />
-      </div>
+        <div className="mb-3">
+          <label className="form-label">Name</label>
+          <input className="form-control"
+            placeholder="Name"
+            value={name}
+            onChange={e => setName(e.target.value)}
+          />
+        </div>
 
-      <div className="actions">
         <button className="btn btn-primary" onClick={handleAddStaff}>
           Add Staff
         </button>
@@ -79,31 +80,35 @@ export default function StaffPage() {
     </div>
 
     {/* STAFF LIST */}
-    <div className="grid">
+    <div className="row g-3">
       {staff.map(s => (
-        <div key={s.id} className="card">
-          <h3>{s.name}</h3>
+        <div key={s.id} className="col-md-6 col-lg-4">
+          <div className="card h-100">
+            <div className="card-body">
+              <h5 className="card-title">{s.name}</h5>
 
-          <p><b>Role:</b> {s.role}</p>
-          <p><b>Available:</b> {s.available ? "Yes" : "No"}</p>
+              <p><b>Role:</b> {s.role}</p>
+              <p><b>Available:</b> {s.available ? "Yes" : "No"}</p>
 
-          <h4>Tasks</h4>
-          {issues.filter(i => i.assignedTo === s.id).map(i => (
-            <p key={i.id}>• {i.title} ({i.status})</p>
-          ))}
+              <h6 className="mt-3">Tasks</h6>
+              {issues.filter(i => i.assignedTo === s.id).map(i => (
+                <p key={i.id} className="mb-1">• {i.title} ({i.status})</p>
+              ))}
 
-          <div className="actions">
-            <button className="btn btn-secondary"
-              onClick={() =>
-                handleUpdateStaff(s.id, { available: !s.available })
-              }>
-              Toggle Availability
-            </button>
+              <div className="d-flex gap-2 mt-3">
+                <button className="btn btn-outline-secondary btn-sm"
+                  onClick={() =>
+                    handleUpdateStaff(s.id, { available: !s.available })
+                  }>
+                  Toggle Availability
+                </button>
 
-            <button className="btn btn-danger"
-              onClick={() => handleDeleteStaff(s.id)}>
-              Delete
-            </button>
+                <button className="btn btn-outline-danger btn-sm"
+                  onClick={() => handleDeleteStaff(s.id)}>
+                  Delete
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       ))}

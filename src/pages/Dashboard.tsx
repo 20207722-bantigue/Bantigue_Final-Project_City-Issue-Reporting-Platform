@@ -8,28 +8,41 @@ export default function Dashboard() {
   const resolved = issues.filter(i => i.status === "Resolved").length;
 
   return (
-    <div className="page">
-      <h1>Dashboard</h1>
+    <div className="container py-4">
+      <h1 className="mb-4">Dashboard</h1>
 
-      <div className="stats">
-        <div className="stat">
-          <h3>Total Issues</h3>
-          <p>{issues.length}</p>
+      <div className="row g-4">
+        <div className="col-md-3">
+          <div className="card text-center">
+            <div className="card-body">
+              <h5 className="card-title">Total Issues</h5>
+              <p className="display-4 fw-bold text-primary">{issues.length}</p>
+            </div>
+          </div>
         </div>
-
-        <div className="stat">
-          <h3>Open</h3>
-          <p>{open}</p>
+        <div className="col-md-3">
+          <div className="card text-center">
+            <div className="card-body">
+              <h5 className="card-title">Open</h5>
+              <p className="display-4 fw-bold text-danger">{open}</p>
+            </div>
+          </div>
         </div>
-
-        <div className="stat">
-          <h3>In Progress</h3>
-          <p>{progress}</p>
+        <div className="col-md-3">
+          <div className="card text-center">
+            <div className="card-body">
+              <h5 className="card-title">In Progress</h5>
+              <p className="display-4 fw-bold text-warning">{progress}</p>
+            </div>
+          </div>
         </div>
-
-        <div className="stat">
-          <h3>Resolved</h3>
-          <p>{resolved}</p>
+        <div className="col-md-3">
+          <div className="card text-center">
+            <div className="card-body">
+              <h5 className="card-title">Resolved</h5>
+              <p className="display-4 fw-bold text-success">{resolved}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
